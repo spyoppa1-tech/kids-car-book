@@ -1,0 +1,56 @@
+{
+  "id": "sample-brand",
+  "nameKo": "예시 브랜드",
+  "nameEn": "Sample Brand",
+  "country": "DE",
+  "status": "active",
+  "history": [
+    { "year": 2000, "type": "흡수", "toBrand": "sample-brand", "note": "테스트용 예시 연혁" }
+  ],
+  "models": [
+    {
+      "id": "sample-suv",
+      "nameKo": "예시 SUV",
+      "nameEn": "Sample SUV",
+      "aliases": ["샘플"],
+      "generations": [
+        {
+          "id": "sample-suv-g2",
+          "name": "2세대",
+          "from": 2022,
+          "to": null,
+          "variants": [
+            {
+              "id": "sample-suv-g2-7p",
+              "label": "7인승",
+              "market": "KR",
+              "bodyType": "suv",
+              "segment": "suv-mid",
+              "rows": 3,
+              "seatLayout": [2, 2, 3],
+              "seats": 7,
+              "dimensions": { "length": 4800, "width": 1900, "height": 1700, "wheelbase": 2800 },
+              "sources": [
+                { "fields": ["dimensions", "seats", "seatLayout"], "title": "테스트용 예시 출처", "url": "https://example.com/spec", "verifiedAt": "2026-12-08" }
+              ],
+              "confidence": "확인됨"
+            },
+            {
+              "id": "sample-suv-g2-5p",
+              "label": "5인승",
+              "market": "KR",
+              "bodyType": "suv",
+              "segment": "suv-mid",
+              "rows": 2,
+              "seatLayout": [2, 3],
+              "seats": 5,
+              "dimensions": { "length": 4800, "width": null, "height": null, "wheelbase": 2800 },
+              "sources": [],
+              "confidence": "미확인"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

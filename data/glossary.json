@@ -1,0 +1,15 @@
+{
+  "terms": [
+    { "id": "length",     "official": "전장",               "kid": "차 길이",           "explain": "차 앞 끝부터 뒤 끝까지의 길이예요.",                          "kidMode": true },
+    { "id": "width",      "official": "전폭",               "kid": "차 너비",           "explain": "차 왼쪽 끝부터 오른쪽 끝까지예요. 거울은 빼고 재요.",         "kidMode": true },
+    { "id": "height",     "official": "전고",               "kid": "차 키",             "explain": "땅바닥부터 차 지붕 꼭대기까지의 높이예요.",                   "kidMode": true },
+    { "id": "wheelbase",  "official": "휠베이스(축간거리)", "kid": "바퀴 사이 거리",    "explain": "앞바퀴와 뒷바퀴 사이의 거리예요. 길수록 안쪽이 넓은 경우가 많아요.", "kidMode": true },
+    { "id": "rows",       "official": "시트 열 수",         "kid": "좌석 줄 수",        "explain": "앞에서 뒤까지 의자가 몇 줄 있는지예요.",                      "kidMode": true },
+    { "id": "seats",      "official": "승차 정원",          "kid": "탈 수 있는 사람 수", "explain": "이 차에 안전띠를 매고 탈 수 있는 사람 수예요.",               "kidMode": true },
+    { "id": "seatLayout", "official": "시트 배열",          "kid": "좌석 모양",         "explain": "줄마다 의자가 몇 개씩 있는지예요.",                           "kidMode": true },
+    { "id": "segment",    "official": "세그먼트(차급)",     "kid": "차 크기 등급",      "explain": "차를 크기에 따라 나눈 반이에요.",                             "kidMode": true },
+    { "id": "bodyType",   "official": "차체 형태",          "kid": "차 모양",           "explain": "세단, SUV, 미니밴처럼 생긴 모양이에요.",                      "kidMode": true },
+    { "id": "discontinued", "official": "단종",             "kid": "이제 안 만드는 차", "explain": "지금은 새로 만들지 않는 차예요.",                             "kidMode": true },
+    { "id": "curbWeight", "official": "공차중량",           "kid": "차 무게",           "explain": "사람과 짐을 싣지 않았을 때의 무게예요.",                      "kidMode": false }
+  ]
+}

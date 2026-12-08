@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://spyoppa1-tech.github.io/kids-car-book/schema/brand.schema.json",
+  "title": "브랜드 파일",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "nameKo", "nameEn", "country", "status", "models"],
+  "properties": {
+    "id": { "$ref": "#/definitions/id" },
+    "nameKo": { "$ref": "#/definitions/text" },
+    "nameEn": { "$ref": "#/definitions/text" },
+    "country": { "$ref": "#/definitions/country" },
+    "status": { "enum": ["active", "defunct"] },
+    "logo": { "$ref": "#/definitions/media" },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["year", "type", "note"],
+        "properties": {
+          "year": { "$ref": "#/definitions/year" },
+          "type": { "enum": ["설립", "합병", "흡수", "사명 변경", "브랜드 폐지", "파산/청산"] },
+          "toBrand": { "$ref": "#/definitions/id" },
+          "fromBrand": { "$ref": "#/definitions/id" },
+          "note": { "$ref": "#/definitions/text" },
+          "sources": { "type": "array", "items": { "$ref": "#/definitions/source" } }
+        }
+      }
+    },
+    "models": { "type": "array", "items": { "$ref": "#/definitions/model" } }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "text": { "type": "string", "minLength": 1 },
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "year": { "type": "integer", "minimum": 1880, "maximum": 2100 },
+    "mm": { "type": ["integer", "null"], "minimum": 1 },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "author", "license", "source"],
+      "properties": {
+        "file": { "$ref": "#/definitions/text" },
+        "author": { "$ref": "#/definitions/text" },
+        "license": { "$ref": "#/definitions/text" },
+        "source": { "type": "string", "format": "uri" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fields", "title", "url", "verifiedAt"],
+      "properties": {
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["dimensions", "seats", "seatLayout", "seatType", "period", "specs", "history"] }
+        },
+        "title": { "$ref": "#/definitions/text" },
+        "url": { "type": "string", "format": "uri" },
+        "verifiedAt": { "type": "string", "format": "date" }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nameKo", "nameEn", "generations"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "nameKo": { "$ref": "#/definitions/text" },
+        "nameEn": { "$ref": "#/definitions/text" },
+        "aliases": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+        "generations": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/generation" } }
+      }
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "from", "to", "variants"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "$ref": "#/definitions/text" },
+        "code": { "type": "string" },
+        "from": { "$ref": "#/definitions/year" },
+        "to": { "anyOf": [{ "$ref": "#/definitions/year" }, { "type": "null" }] },
+        "variants": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/variant" } }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "market", "bodyType", "segment", "rows", "seatLayout", "seats", "dimensions", "sources", "confidence"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "label": { "$ref": "#/definitions/text" },
+        "market": { "$ref": "#/definitions/country" },
+        "bodyType": { "$ref": "#/definitions/text" },
+        "segment": { "$ref": "#/definitions/text" },
+        "driveSide": { "enum": ["left", "right"] },
+        "rows": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "seatLayout": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "type": "integer", "minimum": 1, "maximum": 5 } },
+        "seatType": { "type": "array", "items": { "enum": ["bench", "captain", "single"] } },
+        "seats": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["length", "width", "height", "wheelbase"],
+          "properties": {
+            "length": { "$ref": "#/definitions/mm" },
+            "width": { "$ref": "#/definitions/mm" },
+            "height": { "$ref": "#/definitions/mm" },
+            "wheelbase": { "$ref": "#/definitions/mm" }
+          }
+        },
+        "specs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "curbWeightKg": { "type": "integer", "minimum": 300, "maximum": 6000 },
+            "fuel": { "type": "array", "items": { "enum": ["gasoline", "diesel", "lpg", "hybrid", "plugin-hybrid", "electric", "hydrogen"] } },
+            "drive": { "type": "array", "items": { "enum": ["fwd", "rwd", "awd", "4wd"] } },
+            "trackFront": { "$ref": "#/definitions/mm" },
+            "trackRear": { "$ref": "#/definitions/mm" },
+            "trunkLiters": { "type": "integer", "minimum": 0, "maximum": 5000 },
+            "productionCountry": { "$ref": "#/definitions/country" },
+            "codeName": { "type": "string" }
+          }
+        },
+        "image": { "$ref": "#/definitions/media" },
+        "sources": { "type": "array", "items": { "$ref": "#/definitions/source" } },
+        "confidence": { "enum": ["확인됨", "부분 확인", "미확인"] },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

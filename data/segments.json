@@ -1,0 +1,35 @@
+{
+  "segments": [
+    { "id": "car-mini",     "kidLabel": "경차",       "group": "car",    "order": 1, "eu": "A", "kr": "경형" },
+    { "id": "car-small",    "kidLabel": "소형",       "group": "car",    "order": 2, "eu": "B", "kr": "소형" },
+    { "id": "car-compact",  "kidLabel": "준중형",     "group": "car",    "order": 3, "eu": "C", "kr": "준중형" },
+    { "id": "car-mid",      "kidLabel": "중형",       "group": "car",    "order": 4, "eu": "D", "kr": "중형" },
+    { "id": "car-large",    "kidLabel": "준대형",     "group": "car",    "order": 5, "eu": "E", "kr": "준대형" },
+    { "id": "car-full",     "kidLabel": "대형",       "group": "car",    "order": 6, "eu": "F", "kr": "대형" },
+    { "id": "suv-small",    "kidLabel": "소형 SUV",   "group": "suv",    "order": 1, "eu": "J", "kr": "소형" },
+    { "id": "suv-compact",  "kidLabel": "준중형 SUV", "group": "suv",    "order": 2, "eu": "J", "kr": "준중형" },
+    { "id": "suv-mid",      "kidLabel": "중형 SUV",   "group": "suv",    "order": 3, "eu": "J", "kr": "중형" },
+    { "id": "suv-large",    "kidLabel": "대형 SUV",   "group": "suv",    "order": 4, "eu": "J", "kr": "대형" },
+    { "id": "mpv",          "kidLabel": "미니밴",     "group": "mpv",    "order": 1, "eu": "M", "kr": "다목적" },
+    { "id": "sports",       "kidLabel": "스포츠카",   "group": "sports", "order": 1, "eu": "S", "kr": "스포츠" },
+    { "id": "other",        "kidLabel": "그 밖의 차", "group": "other",  "order": 1, "eu": "",  "kr": "기타" }
+  ],
+  "groups": [
+    { "id": "car",    "kidLabel": "세단·해치백" },
+    { "id": "suv",    "kidLabel": "SUV" },
+    { "id": "mpv",    "kidLabel": "미니밴" },
+    { "id": "sports", "kidLabel": "스포츠카" },
+    { "id": "other",  "kidLabel": "그 밖의 차 (픽업·밴)" }
+  ],
+  "bodyTypes": [
+    { "id": "sedan",       "kidLabel": "세단",     "explain": "트렁크가 뒤에 따로 튀어나온 차예요." },
+    { "id": "hatchback",   "kidLabel": "해치백",   "explain": "뒷문을 위로 열면 짐 칸과 실내가 이어진 차예요." },
+    { "id": "wagon",       "kidLabel": "왜건",     "explain": "지붕이 뒤까지 길게 이어져 짐을 많이 싣는 차예요." },
+    { "id": "suv",         "kidLabel": "SUV",      "explain": "차 키가 높고 바퀴가 큰, 튼튼해 보이는 차예요." },
+    { "id": "mpv",         "kidLabel": "미니밴",   "explain": "많은 사람이 타도록 실내가 넓은 차예요." },
+    { "id": "coupe",       "kidLabel": "쿠페",     "explain": "문이 2개이고 지붕이 낮게 흐르는 멋진 차예요." },
+    { "id": "convertible", "kidLabel": "오픈카",   "explain": "지붕을 열 수 있는 차예요." },
+    { "id": "pickup",      "kidLabel": "픽업트럭", "explain": "뒤에 뚜껑 없는 짐칸이 있는 차예요." },
+    { "id": "van",         "kidLabel": "밴",       "explain": "상자처럼 네모나고 큰 차예요." }
+  ]
+}

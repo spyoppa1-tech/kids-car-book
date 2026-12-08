@@ -1,0 +1,22 @@
+/* Fonts are self-hosted (SIL OFL), no external font server. */
+@font-face { font-family: 'Gowun Dodum'; src: url('/fonts/gowun-dodum-korean.woff2') format('woff2'); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; font-display: swap; }
+@font-face { font-family: 'Gowun Dodum'; src: url('/fonts/gowun-dodum-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; font-display: swap; }
+@font-face { font-family: 'Jua'; src: url('/fonts/jua-korean.woff2') format('woff2'); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; font-display: swap; }
+@font-face { font-family: 'Jua'; src: url('/fonts/jua-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; font-display: swap; }
+
+:root {
+  --bg: #FFF9EE; --card: #FFFFFF; --ink: #1D2633; --sub: #4A5565; --line: #E8DFCF;
+  --blue: #1F6FD6; --blue-soft: #E3EEFC; --yellow: #FFC53D; --yellow-soft: #FFF1C9;
+  --green: #1E9E62; --green-soft: #DDF3E8; --coral: #E2553A;
+  --font-body: 'Gowun Dodum', sans-serif; --font-head: 'Jua', sans-serif;
+  /* Phone first; tablet sizes below. Minimums from PROMPT 9.3. */
+  --text: 1.125rem;   /* 18px */
+  --badge: 1.625rem;  /* 26px */
+  --tap: 48px;
+}
+@media (min-width: 600px) {
+  :root { --text: 1.25rem; --badge: 2rem; --tap: 56px; }  /* 20px, 32px */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 100%; line-height: 1.5; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 400; }
