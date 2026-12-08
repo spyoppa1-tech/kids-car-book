@@ -58,10 +58,10 @@ img, svg { max-width: 100%; }
 .badge {
   display: inline-flex; align-items: center; gap: 0.4em;
   background: var(--blue); color: #fff; font-family: var(--font-head);
-  border-radius: 999px; padding: 0.15em 0.75em; font-size: calc(var(--text-badge) * 0.75);
+  border-radius: 999px; padding: 0.1em 0.6em; font-size: var(--text-badge);
   white-space: nowrap; align-self: flex-start;
 }
-.badge.big { font-size: var(--text-badge); padding: 0.2em 0.85em; }
+.badge.big { font-size: calc(var(--text-badge) * 1.25); padding: 0.15em 0.75em; }
 
 .card {
   background: var(--card); border-radius: var(--radius);
@@ -78,3 +78,13 @@ img, svg { max-width: 100%; }
   min-height: var(--tap); padding: 0 22px; border-radius: 18px; border: 0;
   background: var(--blue); color: #fff; font-family: var(--font-head); font-size: var(--text); cursor: pointer;
 }
+
+.chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: var(--tap); min-width: var(--tap); padding: 0 16px;
+  border-radius: 18px; border: 3px solid var(--line); background: var(--card);
+  font-family: var(--font-head); font-size: var(--text); color: var(--ink); cursor: pointer;
+}
+.chip.on { background: var(--yellow); border-color: var(--ink); }
+.chip:active { transform: translateY(2px); }
+.btn.soft { background: var(--blue-soft); color: var(--blue); }

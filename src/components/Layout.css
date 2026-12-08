@@ -33,3 +33,26 @@
   }
   main { padding-bottom: calc(var(--tap) + 40px); }
 }
+
+/* Autocomplete under the box on tablets, above it on phones (the box sits at the bottom there). */
+.search { position: relative; }
+.suggest {
+  position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 30;
+  background: var(--card); border-radius: 22px; box-shadow: 0 10px 30px rgba(29, 38, 51, .2);
+  padding: 8px; display: flex; flex-direction: column; gap: 4px; max-height: 70vh; overflow-y: auto;
+}
+.suggest-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: var(--tap); padding: 6px 10px; border-radius: 16px; }
+.suggest-item:hover, .suggest-item:focus-visible { background: var(--blue-soft); }
+.suggest-art { background: var(--blue-soft); border-radius: 10px; padding: 4px 6px; display: grid; }
+.suggest-name { font-family: var(--font-head); font-size: var(--text-name); overflow-wrap: anywhere; }
+.suggest .pill { font-size: var(--text); }
+.suggest-all { min-height: var(--tap); display: grid; place-items: center; font-family: var(--font-head); color: var(--blue); border-top: 2px solid var(--line); }
+.suggest-empty { padding: 8px; text-align: center; }
+.suggest-empty p { margin: 4px 0 10px; font-family: var(--font-head); }
+.suggest-paths { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+@media (max-width: 599px) {
+  .search { position: fixed; }
+  .suggest { top: auto; bottom: calc(100% + 8px); max-height: 60vh; }
+  .suggest-item { grid-template-columns: auto minmax(0, 1fr); }
+  .suggest-item .seat-pills { grid-column: 2; }
+}

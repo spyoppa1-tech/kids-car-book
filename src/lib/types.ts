@@ -95,3 +95,16 @@ export interface BodyType {
   kidLabel: string;
   explain: string;
 }
+
+/** One selectable car: a variant together with the names around it. */
+export interface Car {
+  id: string;
+  brand: Brand;
+  model: Model;
+  generation: Generation;
+  variant: Variant;
+  kidReady: boolean;
+  /** Name for cards (the model name). */
+  nameKo: string;
+  nameEn: string;
+}

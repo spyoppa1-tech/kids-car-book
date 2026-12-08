@@ -10,13 +10,22 @@ import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 
 const SIZES = [
-  { name: 'tablet-landscape-1024x768', width: 1024, height: 768, minText: 15, minTap: 56 },
-  { name: 'tablet-portrait-768x1024', width: 768, height: 1024, minText: 15, minTap: 56 },
-  { name: 'tablet-landscape-1180x820', width: 1180, height: 820, minText: 15, minTap: 56 },
-  { name: 'phone-360x800', width: 360, height: 800, minText: 14, minTap: 48 },
-  { name: 'phone-390x844', width: 390, height: 844, minText: 14, minTap: 48 },
+  { name: 'tablet-landscape-1024x768', width: 1024, height: 768, minText: 15, minTap: 56, minBadge: 32 },
+  { name: 'tablet-portrait-768x1024', width: 768, height: 1024, minText: 15, minTap: 56, minBadge: 32 },
+  { name: 'tablet-landscape-1180x820', width: 1180, height: 820, minText: 15, minTap: 56, minBadge: 32 },
+  { name: 'phone-360x800', width: 360, height: 800, minText: 14, minTap: 48, minBadge: 26 },
+  { name: 'phone-390x844', width: 390, height: 844, minText: 14, minTap: 48, minBadge: 26 },
 ];
-const PAGES = ['#/', '#/cars', '#/car/none'];
+const PAGES = [
+  ['home', '#/'],
+  ['list', '#/cars'],
+  ['search', '#/cars?q=%E3%85%8B%E3%84%B4%E3%85%82&rows=3'],
+  ['none', '#/cars?q=%EB%B0%94%EB%82%98%EB%82%98'],
+  ['brand', '#/find/brand'],
+  ['shape', '#/find/shape'],
+  ['seats', '#/find/seats'],
+  ['missing', '#/car/none'],
+];
 const PORT = 4179;
 const BASE = `http://localhost:${PORT}/kids-car-book/`;
 const shotDir = process.argv[2];
@@ -42,12 +51,22 @@ try {
 
   for (const s of SIZES) {
     const page = await browser.newPage({ viewport: { width: s.width, height: s.height }, hasTouch: s.width < 600 });
-    for (const path of PAGES) {
+    for (const [label, path] of PAGES) {
       await page.goto(BASE + path);
       await page.evaluate(() => document.fonts.ready);
-      const where = `${s.name} ${path}`;
-      const r = await page.evaluate(({ minText, minTap }) => {
-        const out = { overflow: document.documentElement.scrollWidth - window.innerWidth, smallText: [], smallTap: [] };
+      // Phones fold the chips; open them so they get checked too.
+      if (label === 'list' && s.width < 600) await page.click('.filter-toggle');
+      const where = `${s.name} ${label}`;
+      const r = await page.evaluate(({ minText, minTap, minBadge }) => {
+        const out = { overflow: document.documentElement.scrollWidth - window.innerWidth, smallText: [], smallTap: [], badge: [], clipped: [] };
+        // "○열 · ○인승" must stay big everywhere on the page (PROMPT 9.3); the autocomplete is a short preview.
+        for (const el of document.querySelectorAll('main .pill, main .badge')) {
+          const fs = parseFloat(getComputedStyle(el).fontSize);
+          if (fs < minBadge - 0.01) out.badge.push(`"${el.textContent.trim()}" ${fs}px`);
+        }
+        for (const el of document.querySelectorAll('.car-card, .tile, .chip')) {
+          if (el.scrollWidth > el.clientWidth + 1) out.clipped.push(`"${el.textContent.trim().slice(0, 20)}" ${el.scrollWidth}>${el.clientWidth}`);
+        }
         const visible = (el) => {
           const b = el.getBoundingClientRect();
           const cs = getComputedStyle(el);
@@ -69,7 +88,9 @@ try {
       if (r.overflow > 0) fail(`${where}: 옆으로 ${r.overflow}px 넘침`);
       for (const t of r.smallText) fail(`${where}: 글자 작음 ${t}`);
       for (const t of r.smallTap) fail(`${where}: 버튼 작음 ${t}`);
-      if (shotDir && path === '#/') await page.screenshot({ path: `${shotDir}/${s.name}.png` });
+      for (const t of r.badge) fail(`${where}: 좌석 배지 작음 ${t}`);
+      for (const t of r.clipped) fail(`${where}: 칸 밖으로 넘침 ${t}`);
+      if (shotDir) await page.screenshot({ path: `${shotDir}/${s.name}-${label}.png`, fullPage: label !== 'home' });
     }
     await page.close();
   }
@@ -104,6 +125,33 @@ try {
     await page.close();
   }
 
+  // 1-5 completion: "ㅋㄴㅂ" finds Carnival, and the 3열 chip keeps only 3-row cars.
+  for (const size of [{ width: 1180, height: 820 }, { width: 390, height: 844 }]) {
+    const page = await browser.newPage({ viewport: size, hasTouch: size.width < 600 });
+    const where = `${size.width}px 검색`;
+    await page.goto(BASE + '#/');
+    await page.fill('#search-input', 'ㅋㄴㅂ');
+    const suggestion = page.locator('.suggest-item').first();
+    if (!(await suggestion.count()) || !(await suggestion.textContent()).includes('카니발')) fail(`${where}: 자동완성에 카니발이 없음`);
+    await page.press('#search-input', 'Enter');
+    await page.waitForURL(/#\/cars\?q=/);
+    const names = await page.locator('.car-card-name').allTextContents();
+    if (!names.length || !names.every((n) => n.includes('카니발'))) fail(`${where}: "ㅋㄴㅂ" 결과가 카니발만이 아님: ${names.join(', ')}`);
+    if (size.width < 600) await page.click('.filter-toggle');
+    await page.getByRole('button', { name: '3열', exact: true }).click();
+    await page.waitForURL(/rows=3/, { timeout: 3000 }).catch(() => {});
+    await page.waitForTimeout(100);
+    const pills = await page.locator('.car-card .pill-rows').allTextContents();
+    if (!pills.length || !pills.every((p) => p === '3열')) fail(`${where}: 3열 칩을 눌러도 다른 차가 남음: ${pills.join(', ')}`);
+    if (!page.url().includes('rows=3')) fail(`${where}: 고른 칩이 주소에 남지 않음`);
+    await page.reload();
+    if ((await page.locator('.car-card .pill-rows').count()) !== pills.length) fail(`${where}: 새로고침하면 고른 칩이 사라짐`);
+    if (size.width < 600) await page.click('.filter-toggle');
+    await page.getByRole('button', { name: '3열', exact: true }).click();
+    if (page.url().includes('rows=3')) fail(`${where}: 칩을 다시 눌러도 꺼지지 않음`);
+    await page.close();
+  }
+
   await browser.close();
 } finally {
   server.kill();
@@ -114,4 +162,4 @@ if (failures.length) {
   for (const f of failures) console.error('  ✗ ' + f);
   process.exit(1);
 }
-console.log(`화면 점검 통과 ✓ (${SIZES.length}가지 크기 × ${PAGES.length}개 화면, 부모 모드 3초, 화면 돌리기)`);
+console.log(`화면 점검 통과 ✓ (${SIZES.length}가지 크기 × ${PAGES.length}개 화면, 부모 모드 3초, 화면 돌리기, ㅋㄴㅂ 검색 + 3열 칩)`);

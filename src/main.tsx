@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { ModeProvider } from './app/mode';
 import { Layout } from './components/Layout';
+import { CarList } from './pages/CarList';
+import { Find } from './pages/Find';
 import { Home } from './pages/Home';
 import { NotFound, Placeholder } from './pages/Placeholder';
 import './styles/base.css';
@@ -15,8 +17,8 @@ createRoot(document.getElementById('root')!).render(
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Home />} />
-            <Route path="find/:kind" element={<Placeholder title="그림으로 찾기" step="1-5" />} />
-            <Route path="cars" element={<Placeholder title="차 목록" step="1-5" />} />
+            <Route path="find/:kind" element={<Find />} />
+            <Route path="cars" element={<CarList />} />
             <Route path="car/:id" element={<Placeholder title="차 자세히 보기" step="1-6" />} />
             <Route path="compare" element={<Placeholder title="비교하기" step="1-7" />} />
             <Route path="favorites" element={<Placeholder title="즐겨찾기" step="1-7" />} />
