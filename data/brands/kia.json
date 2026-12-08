@@ -1,0 +1,355 @@
+{
+  "id": "kia",
+  "nameKo": "기아",
+  "nameEn": "Kia",
+  "country": "KR",
+  "status": "active",
+  "models": [
+    {
+      "id": "kia-carnival",
+      "nameKo": "카니발",
+      "nameEn": "Carnival",
+      "aliases": [
+        "세도나",
+        "Sedona"
+      ],
+      "generations": [
+        {
+          "id": "kia-carnival-2027",
+          "name": "2027년형",
+          "from": 2027,
+          "to": null,
+          "variants": [
+            {
+              "id": "kia-carnival-2027-7p",
+              "label": "7인승 (3.5 가솔린)",
+              "market": "KR",
+              "bodyType": "mpv",
+              "segment": "mpv",
+              "driveSide": "left",
+              "rows": 3,
+              "seatLayout": [
+                2,
+                2,
+                3
+              ],
+              "seats": 7,
+              "dimensions": {
+                "length": 5155,
+                "width": 1995,
+                "height": 1775,
+                "wheelbase": 3090
+              },
+              "sources": [
+                {
+                  "fields": [
+                    "dimensions",
+                    "seats"
+                  ],
+                  "title": "기아 카니발 제원 (The 2027 Carnival, 3.5 가솔린)",
+                  "url": "https://www.kia.com/kr/vehicles/carnival/specification",
+                  "verifiedAt": "2026-12-08"
+                },
+                {
+                  "fields": [
+                    "seatLayout"
+                  ],
+                  "title": "기아 카니발 카탈로그 14쪽 '7인승 시트' 사진 (2026.10 참고용 PDF)",
+                  "url": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/catalog/catalog_carnival.pdf",
+                  "verifiedAt": "2026-12-08"
+                }
+              ],
+              "confidence": "확인됨",
+              "note": "전고는 루프랙 포함, 가솔린 19인치 타이어 기준. 하이브리드 전고 1,785, 하이루프 전고 2,045."
+            },
+            {
+              "id": "kia-carnival-2027-9p",
+              "label": "9인승 (3.5 가솔린)",
+              "market": "KR",
+              "bodyType": "mpv",
+              "segment": "mpv",
+              "driveSide": "left",
+              "rows": 4,
+              "seatLayout": [
+                2,
+                2,
+                2,
+                3
+              ],
+              "seats": 9,
+              "dimensions": {
+                "length": 5155,
+                "width": 1995,
+                "height": 1775,
+                "wheelbase": 3090
+              },
+              "sources": [
+                {
+                  "fields": [
+                    "dimensions",
+                    "seats"
+                  ],
+                  "title": "기아 카니발 제원 (The 2027 Carnival, 3.5 가솔린)",
+                  "url": "https://www.kia.com/kr/vehicles/carnival/specification",
+                  "verifiedAt": "2026-12-08"
+                },
+                {
+                  "fields": [
+                    "seatLayout"
+                  ],
+                  "title": "기아 카니발 카탈로그 14쪽 '9인승 시트' 사진 (2026.10 참고용 PDF)",
+                  "url": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/catalog/catalog_carnival.pdf",
+                  "verifiedAt": "2026-12-08"
+                }
+              ],
+              "confidence": "확인됨",
+              "note": "4줄 좌석. 전고는 루프랙 포함."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kia-sorento",
+      "nameKo": "쏘렌토",
+      "nameEn": "Sorento",
+      "generations": [
+        {
+          "id": "kia-sorento-2027",
+          "name": "2027년형",
+          "from": 2027,
+          "to": null,
+          "variants": [
+            {
+              "id": "kia-sorento-2027-5p",
+              "label": "5인승",
+              "market": "KR",
+              "bodyType": "suv",
+              "segment": "suv-mid",
+              "driveSide": "left",
+              "rows": 2,
+              "seatLayout": [
+                2,
+                3
+              ],
+              "seats": 5,
+              "dimensions": {
+                "length": 4815,
+                "width": 1900,
+                "height": 1695,
+                "wheelbase": 2815
+              },
+              "sources": [
+                {
+                  "fields": [
+                    "dimensions",
+                    "seats"
+                  ],
+                  "title": "기아 쏘렌토 제원 (The 2027 Sorento)",
+                  "url": "https://www.kia.com/kr/vehicles/sorento/specification",
+                  "verifiedAt": "2026-12-08"
+                },
+                {
+                  "fields": [
+                    "seatLayout"
+                  ],
+                  "title": "기아 쏘렌토 카탈로그 13쪽 '5인승 시트' 사진 (2026.11 참고용 PDF)",
+                  "url": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/catalog/catalog_sorento.pdf",
+                  "verifiedAt": "2026-12-08"
+                }
+              ],
+              "confidence": "확인됨",
+              "note": "전고 1,695 (일부 사양 1,700)."
+            },
+            {
+              "id": "kia-sorento-2027-6p",
+              "label": "6인승",
+              "market": "KR",
+              "bodyType": "suv",
+              "segment": "suv-mid",
+              "driveSide": "left",
+              "rows": 3,
+              "seatLayout": [
+                2,
+                2,
+                2
+              ],
+              "seats": 6,
+              "dimensions": {
+                "length": 4815,
+                "width": 1900,
+                "height": 1695,
+                "wheelbase": 2815
+              },
+              "sources": [
+                {
+                  "fields": [
+                    "dimensions",
+                    "seats"
+                  ],
+                  "title": "기아 쏘렌토 제원 (The 2027 Sorento)",
+                  "url": "https://www.kia.com/kr/vehicles/sorento/specification",
+                  "verifiedAt": "2026-12-08"
+                },
+                {
+                  "fields": [
+                    "seatLayout"
+                  ],
+                  "title": "기아 쏘렌토 카탈로그 13쪽 '6인승 시트' 사진 (2026.11 참고용 PDF)",
+                  "url": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/catalog/catalog_sorento.pdf",
+                  "verifiedAt": "2026-12-08"
+                }
+              ],
+              "confidence": "확인됨",
+              "note": "전고 1,695 (일부 사양 1,700)."
+            },
+            {
+              "id": "kia-sorento-2027-7p",
+              "label": "7인승",
+              "market": "KR",
+              "bodyType": "suv",
+              "segment": "suv-mid",
+              "driveSide": "left",
+              "rows": 3,
+              "seatLayout": [
+                2,
+                3,
+                2
+              ],
+              "seats": 7,
+              "dimensions": {
+                "length": 4815,
+                "width": 1900,
+                "height": 1695,
+                "wheelbase": 2815
+              },
+              "sources": [
+                {
+                  "fields": [
+                    "dimensions",
+                    "seats"
+                  ],
+                  "title": "기아 쏘렌토 제원 (The 2027 Sorento)",
+                  "url": "https://www.kia.com/kr/vehicles/sorento/specification",
+                  "verifiedAt": "2026-12-08"
+                },
+                {
+                  "fields": [
+                    "seatLayout"
+                  ],
+                  "title": "기아 쏘렌토 카탈로그 13쪽 '7인승 시트' 사진 (2026.11 참고용 PDF)",
+                  "url": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/catalog/catalog_sorento.pdf",
+                  "verifiedAt": "2026-12-08"
+                }
+              ],
+              "confidence": "확인됨",
+              "note": "전고 1,695 (일부 사양 1,700)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kia-ev9",
+      "nameKo": "EV9",
+      "nameEn": "EV9",
+      "aliases": [
+        "이브이9"
+      ],
+      "generations": [
+        {
+          "id": "kia-ev9-2026",
+          "name": "2026년형",
+          "from": 2026,
+          "to": null,
+          "variants": [
+            {
+              "id": "kia-ev9-2026-6p",
+              "label": "6인승 (스탠다드·롱레인지)",
+              "market": "KR",
+              "bodyType": "suv",
+              "segment": "suv-large",
+              "driveSide": "left",
+              "rows": 3,
+              "seatLayout": [
+                2,
+                2,
+                2
+              ],
+              "seats": 6,
+              "dimensions": {
+                "length": 5010,
+                "width": 1980,
+                "height": 1755,
+                "wheelbase": 3100
+              },
+              "sources": [
+                {
+                  "fields": [
+                    "dimensions",
+                    "seats"
+                  ],
+                  "title": "기아 EV9 제원 (The 2026 EV9)",
+                  "url": "https://www.kia.com/kr/vehicles/ev9/specification",
+                  "verifiedAt": "2026-12-08"
+                },
+                {
+                  "fields": [
+                    "seatLayout"
+                  ],
+                  "title": "기아 EV9 카탈로그 7쪽 '6인승 기본 시트' 사진 (2026.11 참고용 PDF)",
+                  "url": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/catalog/catalog_ev9.pdf",
+                  "verifiedAt": "2026-12-08"
+                }
+              ],
+              "confidence": "확인됨",
+              "note": "GT-Line은 전장 5,015, 전고 1,780."
+            },
+            {
+              "id": "kia-ev9-2026-7p",
+              "label": "7인승 (스탠다드·롱레인지)",
+              "market": "KR",
+              "bodyType": "suv",
+              "segment": "suv-large",
+              "driveSide": "left",
+              "rows": 3,
+              "seatLayout": [
+                2,
+                3,
+                2
+              ],
+              "seats": 7,
+              "dimensions": {
+                "length": 5010,
+                "width": 1980,
+                "height": 1755,
+                "wheelbase": 3100
+              },
+              "sources": [
+                {
+                  "fields": [
+                    "dimensions",
+                    "seats"
+                  ],
+                  "title": "기아 EV9 제원 (The 2026 EV9)",
+                  "url": "https://www.kia.com/kr/vehicles/ev9/specification",
+                  "verifiedAt": "2026-12-08"
+                },
+                {
+                  "fields": [
+                    "seatLayout"
+                  ],
+                  "title": "기아 EV9 카탈로그 7쪽 '7인승 기본 시트' 사진 (2026.11 참고용 PDF)",
+                  "url": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/catalog/catalog_ev9.pdf",
+                  "verifiedAt": "2026-12-08"
+                }
+              ],
+              "confidence": "확인됨",
+              "note": "GT-Line은 전장 5,015, 전고 1,780."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "bmw",
+  "nameKo": "BMW",
+  "nameEn": "BMW",
+  "country": "DE",
+  "status": "active",
+  "models": [
+    {
+      "id": "bmw-z4",
+      "nameKo": "Z4",
+      "nameEn": "Z4",
+      "aliases": [
+        "제트포"
+      ],
+      "generations": [
+        {
+          "id": "bmw-z4-g29-lci",
+          "name": "G29 부분 변경",
+          "code": "G29 LCI",
+          "from": 2022,
+          "to": null,
+          "variants": [
+            {
+              "id": "bmw-z4-g29-lci-2p",
+              "label": "2인승 로드스터 (sDrive20i)",
+              "market": "EU",
+              "bodyType": "convertible",
+              "segment": "sports",
+              "driveSide": "left",
+              "rows": 1,
+              "seatLayout": [
+                2
+              ],
+              "seats": 2,
+              "dimensions": {
+                "length": 4324,
+                "width": 1864,
+                "height": 1304,
+                "wheelbase": 2470
+              },
+              "sources": [
+                {
+                  "fields": [
+                    "dimensions",
+                    "seats",
+                    "seatLayout"
+                  ],
+                  "title": "UltimateSpecs: BMW G29 LCI Z4 Roadster sDrive20i (2022)",
+                  "url": "https://www.ultimatespecs.com/car-specs/BMW/133883/BMW-G29-LCI-Z4-Roadster-sDrive20i-.html",
+                  "verifiedAt": "2026-12-08"
+                }
+              ],
+              "confidence": "확인됨",
+              "note": "비공식 자료(UltimateSpecs) 기준, 유럽 사양. 2인승 2도어 로드스터라 좌석은 1줄."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bmw-3-series",
+      "nameKo": "3시리즈",
+      "nameEn": "3 Series",
+      "aliases": [
+        "삼시리즈",
+        "320i"
+      ],
+      "generations": [
+        {
+          "id": "bmw-3-series-g20-lci",
+          "name": "G20 부분 변경",
+          "code": "G20 LCI",
+          "from": 2023,
+          "to": null,
+          "variants": [
+            {
+              "id": "bmw-3-series-g20-lci-320i",
+              "label": "5인승 세단 (320i)",
+              "market": "EU",
+              "bodyType": "sedan",
+              "segment": "car-mid",
+              "driveSide": "left",
+              "rows": 2,
+              "seatLayout": [
+                2,
+                3
+              ],
+              "seats": 5,
+              "dimensions": {
+                "length": 4713,
+                "width": 1827,
+                "height": 1440,
+                "wheelbase": 2851
+              },
+              "sources": [
+                {
+                  "fields": [
+                    "dimensions",
+                    "seats",
+                    "seatLayout"
+                  ],
+                  "title": "UltimateSpecs: BMW G20 3 Series Sedan LCI 320i Auto (2023 Update)",
+                  "url": "https://www.ultimatespecs.com/car-specs/BMW/136875/BMW-G20-3-Series-Sedan-LCI-320i-Auto.html",
+                  "verifiedAt": "2026-12-08"
+                }
+              ],
+              "confidence": "확인됨",
+              "note": "비공식 자료(UltimateSpecs) 기준, 유럽 사양. 좌석 모양 2-3은 5인승 4도어 세단 기준."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
