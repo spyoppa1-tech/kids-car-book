@@ -1,6 +1,6 @@
 // Simple side-view silhouettes used when a car has no photo, and on picture buttons.
 
-const SHAPES: Record<string, { d: string; wheels: [number, number] }> = {
+export const SHAPES: Record<string, { d: string; wheels: [number, number] }> = {
   sedan: { d: 'M4 28 Q4 22 12 21 L28 19 Q36 9 50 9 L64 9 Q74 10 82 19 L94 21 Q98 22 98 28 L98 31 L4 31 Z', wheels: [22, 78] },
   hatchback: { d: 'M4 29 Q4 21 12 20 L24 18 Q32 7 48 7 L70 7 Q76 7 80 16 L94 19 Q98 20 98 26 L98 31 L4 31 Z', wheels: [22, 78] },
   wagon: { d: 'M4 29 Q4 21 12 20 L24 18 Q32 8 46 7 L86 7 Q91 7 93 14 L96 20 Q98 22 98 28 L98 31 L4 31 Z', wheels: [22, 79] },

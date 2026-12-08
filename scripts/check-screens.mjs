@@ -25,7 +25,13 @@ const PAGES = [
   ['shape', '#/find/shape'],
   ['seats', '#/find/seats'],
   ['missing', '#/car/none'],
+  ['detail-4rows', '#/car/kia-carnival-2027-9p'],
+  ['detail-1row', '#/car/bmw-z4-g29-lci-2p'],
+  ['detail-sorento', '#/car/kia-sorento-2027-7p'],
+  ['words', '#/words'],
 ];
+// Kid mode may use only the kid words of the glossary (PROMPT 3.1, 13.1).
+const HARD_WORDS = ['전장', '전폭', '전고', '휠베이스', '축간거리', '세그먼트', '차급', '승차 정원', '시트', '단종', '공차중량', '윤거'];
 const PORT = 4179;
 const BASE = `http://localhost:${PORT}/kids-car-book/`;
 const shotDir = process.argv[2];
@@ -57,8 +63,18 @@ try {
       // Phones fold the chips; open them so they get checked too.
       if (label === 'list' && s.width < 600) await page.click('.filter-toggle');
       const where = `${s.name} ${label}`;
-      const r = await page.evaluate(({ minText, minTap, minBadge }) => {
-        const out = { overflow: document.documentElement.scrollWidth - window.innerWidth, smallText: [], smallTap: [], badge: [], clipped: [] };
+      // Open every "더 자세히 보기" so folded text is checked too.
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+      const r = await page.evaluate(({ minText, minTap, minBadge, hardWords }) => {
+        const out = { overflow: document.documentElement.scrollWidth - window.innerWidth, smallText: [], smallTap: [], badge: [], clipped: [], decimals: [], hard: [] };
+        const text = document.querySelector('main').innerText;
+        out.decimals = text.match(/\d\.\d/g) ?? [];
+        out.hard = hardWords.filter((w) => text.includes(w));
+        // Words drawn inside pictures scale with the picture: measure how big they really are.
+        for (const el of document.querySelectorAll('main svg text')) {
+          const h = el.getBoundingClientRect().height;
+          if (h && h / 1.25 < minText - 0.5) out.smallText.push(`svg "${el.textContent}" 약 ${Math.round(h / 1.25)}px`);
+        }
         // "○열 · ○인승" must stay big everywhere on the page (PROMPT 9.3); the autocomplete is a short preview.
         for (const el of document.querySelectorAll('main .pill, main .badge')) {
           const fs = parseFloat(getComputedStyle(el).fontSize);
@@ -76,7 +92,7 @@ try {
           if (!visible(el)) continue;
           const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
           const fs = parseFloat(getComputedStyle(el).fontSize);
-          if (own && fs < minText - 0.01) out.smallText.push(`${el.tagName.toLowerCase()}.${el.className} "${el.textContent.trim().slice(0, 20)}" ${fs}px`);
+          if (own && el.tagName !== 'text' && fs < minText - 0.01) out.smallText.push(`${el.tagName.toLowerCase()}.${el.className} "${el.textContent.trim().slice(0, 20)}" ${fs}px`);
         }
         for (const el of document.querySelectorAll('a, button, input, [role="button"]')) {
           if (!visible(el)) continue;
@@ -84,12 +100,14 @@ try {
           if (b.height < minTap - 0.5 && !el.closest('.search')) out.smallTap.push(`${el.tagName.toLowerCase()} "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 20)}" ${Math.round(b.width)}x${Math.round(b.height)}`);
         }
         return out;
-      }, s);
+      }, { ...s, hardWords: HARD_WORDS });
       if (r.overflow > 0) fail(`${where}: 옆으로 ${r.overflow}px 넘침`);
       for (const t of r.smallText) fail(`${where}: 글자 작음 ${t}`);
       for (const t of r.smallTap) fail(`${where}: 버튼 작음 ${t}`);
       for (const t of r.badge) fail(`${where}: 좌석 배지 작음 ${t}`);
       for (const t of r.clipped) fail(`${where}: 칸 밖으로 넘침 ${t}`);
+      if (r.decimals.length) fail(`${where}: 아이 화면에 소수 ${r.decimals.join(', ')}`);
+      if (r.hard.length) fail(`${where}: 아이 화면에 어려운 말 ${r.hard.join(', ')}`);
       if (shotDir) await page.screenshot({ path: `${shotDir}/${s.name}-${label}.png`, fullPage: label !== 'home' });
     }
     await page.close();
@@ -152,6 +170,41 @@ try {
     await page.close();
   }
 
+  // 1-6: "내 키로 재 보기" — enter a height once, it stays after a refresh, and no decimals appear.
+  {
+    const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
+    await page.goto(BASE + '#/car/kia-carnival-2027-7p');
+    const byMe = page.locator('.by-me');
+    if (!(await byMe.textContent()).includes('어른 침대')) fail('키가 없을 때 침대와 비교하지 않음');
+    await page.getByRole('button', { name: '내 키로 재 보기' }).click();
+    await page.fill('#my-height', '12');
+    await page.getByRole('button', { name: '저장' }).click();
+    if (!(await page.locator('.by-me-wrong').count())) fail('잘못된 키(12cm)를 받아들임');
+    await page.fill('#my-height', '125');
+    await page.getByRole('button', { name: '저장' }).click();
+    await page.reload();
+    const t = await byMe.textContent();
+    if (!t.includes('내 키 4명을 눕힌 만큼') || !t.includes('53cm 커요')) fail(`내 키 비교 문장이 이상함: ${t}`);
+    if (/\d\.\d/.test(t)) fail('내 키 비교에 소수가 나옴');
+    await page.close();
+  }
+
+  // Parent mode: official words next to kid words, meters, and sources on the detail page.
+  {
+    const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(BASE + '#/');
+    await page.evaluate(() => sessionStorage.setItem('kcb.parentMode', '1'));
+    await page.goto(BASE + '#/car/kia-ev9-2026-7p');
+    await page.reload();
+    const text = await page.locator('main').innerText();
+    for (const w of ['차 길이 (전장)', '출처', '약 5.0m', '확인 상태']) if (!text.includes(w)) fail(`부모 모드 상세에 "${w}"이 없음`);
+    if (errors.length) fail(`부모 모드 오류: ${errors.join('; ')}`);
+    if (shotDir) await page.screenshot({ path: `${shotDir}/parent-detail.png`, fullPage: true });
+    await page.close();
+  }
+
   await browser.close();
 } finally {
   server.kill();
@@ -162,4 +215,4 @@ if (failures.length) {
   for (const f of failures) console.error('  ✗ ' + f);
   process.exit(1);
 }
-console.log(`화면 점검 통과 ✓ (${SIZES.length}가지 크기 × ${PAGES.length}개 화면, 부모 모드 3초, 화면 돌리기, ㅋㄴㅂ 검색 + 3열 칩)`);
+console.log(`화면 점검 통과 ✓ (${SIZES.length}가지 크기 × ${PAGES.length}개 화면, 부모 모드 3초, 화면 돌리기, ㅋㄴㅂ 검색 + 3열 칩, 소수·어려운 말 없음, 내 키로 재 보기)`);

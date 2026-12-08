@@ -2,10 +2,9 @@ import { Link } from 'react-router-dom';
 import { useMode } from '../app/mode';
 import { CarSilhouette } from '../components/CarSilhouette';
 import { SeatBadge } from '../components/SeatBadge';
+import { SegmentStairs } from '../components/SegmentStairs';
 import { brands, segmentOf, visibleCars } from '../data/catalog';
 import './Home.css';
-
-const STAIRS = ['car-mini', 'car-small', 'car-compact', 'car-mid', 'car-large', 'car-full'];
 
 /** Same car all day, a different one tomorrow. */
 function carOfTheDay<T>(list: T[]): T | undefined {
@@ -74,28 +73,13 @@ export function Home() {
         </div>
         <div className="card panel">
           <h2 className="panel-title">차 크기 등급</h2>
-          <div className="stairs" role="list">
-            {STAIRS.map((id, i) => {
-              const s = segmentOf(id)!;
-              const on = seg?.id === id;
-              return (
-                <div key={id} className={`stair${on ? ' on' : ''}`} role="listitem">
-                  {on && <CarSilhouette type="sedan" width={40} color="var(--ink)" />}
-                  <div className="step" style={{ height: 18 + i * 12 }} />
-                  <span className="stair-name">{s.kidLabel}</span>
-                </div>
-              );
-            })}
-          </div>
-          <div className="stairs-side">
-            {['suv', 'mpv', 'sports'].map((g) => {
-              const on = seg?.group === g;
-              const label = g === 'suv' ? (on ? seg!.kidLabel : 'SUV') : g === 'mpv' ? '미니밴' : '스포츠카';
-              return <span key={g} className={on ? 'on' : ''}>{label}</span>;
-            })}
-          </div>
+          <SegmentStairs current={seg} bodyType={today?.variant.bodyType} />
         </div>
       </section>
+      <div className="home-foot">
+        <Link to="/cars" className="btn soft">차 모두 보기</Link>
+        <Link to="/words" className="btn soft">말 사전</Link>
+      </div>
       <p className="muted small count-note">지금 도감에 있는 차: {list.length}대{parent ? ' (확인 중인 차 포함)' : ''}</p>
     </div>
   );
