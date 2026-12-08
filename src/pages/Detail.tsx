@@ -5,6 +5,7 @@ import { CarSilhouette } from '../components/CarSilhouette';
 import { HelpLabel } from '../components/HelpLabel';
 import { SeatBadge } from '../components/SeatBadge';
 import { SeatMap } from '../components/SeatMap';
+import { StampButton } from '../components/StampButton';
 import { SegmentStairs } from '../components/SegmentStairs';
 import { SizeDiagram } from '../components/SizeDiagram';
 import { SizePanel } from '../components/SizePanel';
@@ -74,6 +75,7 @@ export function Detail() {
           <SeatBadge variant={v} big />
           {parent && <p className="muted small detail-label">{v.label} · {car.generation.name}</p>}
           <CarActions id={car.id} name={`${car.brand.nameKo} ${car.nameKo}`} big />
+          <StampButton id={car.id} name={`${car.brand.nameKo} ${car.nameKo}`} />
         </header>
 
         <section className="card detail-seats">

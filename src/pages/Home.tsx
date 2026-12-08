@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useMode } from '../app/mode';
+import { usePlay } from '../app/play';
 import { CarSilhouette } from '../components/CarSilhouette';
 import { SeatBadge } from '../components/SeatBadge';
 import { SegmentStairs } from '../components/SegmentStairs';
@@ -16,6 +17,7 @@ function carOfTheDay<T>(list: T[]): T | undefined {
 
 export function Home() {
   const { parent } = useMode();
+  const { playOn, setPlayOn, stamps } = usePlay();
   const list = visibleCars(parent);
   const today = carOfTheDay(list);
   const seg = today && segmentOf(today.variant.segment);
@@ -76,6 +78,28 @@ export function Home() {
           <SegmentStairs current={seg} bodyType={today?.variant.bodyType} />
         </div>
       </section>
+      {playOn && (
+        <section className="play-row" aria-label="놀이">
+          <Link to="/quiz" className="card play-card p-quiz">
+            <span className="play-emoji" aria-hidden="true">❓</span>
+            <span><b>자동차 퀴즈</b><span className="muted">5문제 풀어 볼까요?</span></span>
+          </Link>
+          <Link to="/stamps" className="card play-card p-stamp">
+            <span className="play-emoji" aria-hidden="true">🏅</span>
+            <span><b>내 도장판</b><span className="muted">본 차 {stamps.length}대</span></span>
+          </Link>
+        </section>
+      )}
+      {parent && (
+        <section className="card parent-settings" aria-label="엄마·아빠 설정">
+          <h2 className="panel-title">엄마·아빠 설정</h2>
+          <label className="switch">
+            <input type="checkbox" checked={playOn} onChange={(e) => setPlayOn(e.target.checked)} />
+            <span>놀이 기능(퀴즈·도장판·봤어요!) {playOn ? '켜짐' : '꺼짐'}</span>
+          </label>
+          <p className="muted small">끄면 아이 화면에서 퀴즈, 도장판, “봤어요!” 버튼이 사라져요. 도장 기록은 지워지지 않아요.</p>
+        </section>
+      )}
       <div className="home-foot">
         <Link to="/cars" className="btn soft">차 모두 보기</Link>
         <Link to="/words" className="btn soft">말 사전</Link>

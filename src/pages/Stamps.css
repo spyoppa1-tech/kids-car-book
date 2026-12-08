@@ -1,0 +1,24 @@
+.stamps { display: flex; flex-direction: column; gap: 18px; }
+.stamps-count { font-size: var(--text); }
+.stamps-empty { padding: var(--pad); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.stamps-empty p { margin: 0; font-size: var(--text); }
+.stamp-h2 { font-size: var(--text-name); margin-bottom: 10px; }
+.goal-grid, .board-grid { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 600px) { .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .board-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+@media (min-width: 1024px) { .goal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.goal, .board { padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.goal.complete, .board.complete { background: var(--green-soft); }
+.goal-title, .board-name { font-family: var(--font-head); font-size: var(--text); flex: 1 1 auto; }
+.goal-marks, .board-marks { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.mark { width: 36px; height: 36px; border-radius: 50%; border: 3px dashed #C5D2E2; display: grid; place-items: center; font-family: var(--font-head); color: #fff; }
+.mark.on { border: 3px solid #C0392B; background: #C0392B; transform: rotate(-10deg); }
+.mark.small { width: 26px; height: 26px; }
+.goal-done { font-family: var(--font-head); color: #13633E; }
+.board-art { color: var(--green); display: grid; }
+.board-count { font-family: var(--font-head); color: var(--sub); }
+.seen-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
+.seen-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: var(--tap); }
+.seen-stamp { width: 52px; height: 52px; flex: none; border-radius: 50%; border: 3px solid #C0392B; color: #C0392B; display: grid; place-items: center; font-family: var(--font-head); font-size: var(--text-small); transform: rotate(-12deg); }
+.seen-name { flex: 1; font-family: var(--font-head); font-size: var(--text); }
+.seen-name small { display: block; font-family: var(--font-body); font-size: var(--text-small); color: var(--sub); }
+.seen-date { font-size: var(--text-small); color: var(--sub); white-space: nowrap; }
