@@ -30,3 +30,15 @@
 
 .count-note { text-align: center; margin: 0; }
 .home-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+
+.play-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.play-card { padding: 14px var(--pad); display: flex; align-items: center; gap: 14px; min-height: var(--tap); border: 3px solid transparent; }
+.play-card b { display: block; font-family: var(--font-head); font-weight: 400; font-size: var(--text-name); }
+.play-card .muted { display: block; font-size: var(--text); }
+.p-quiz { border-color: var(--blue-soft); } .p-stamp { border-color: var(--green-soft); }
+.play-emoji { font-size: 2.2rem; line-height: 1; }
+@media (max-width: 599px) { .play-row { grid-template-columns: minmax(0, 1fr); } }
+.parent-settings { padding: var(--pad); display: flex; flex-direction: column; gap: 8px; }
+.parent-settings p { margin: 0; }
+.switch { display: flex; align-items: center; gap: 12px; min-height: var(--tap); font-family: var(--font-head); font-size: var(--text); cursor: pointer; }
+.switch input { width: 28px; height: 28px; accent-color: var(--green); }

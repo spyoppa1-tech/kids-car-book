@@ -33,6 +33,8 @@ const PAGES = [
   ['compare-side', '#/compare?ids=kia-carnival-2027-9p,bmw-z4-g29-lci-2p,kia-sorento-2027-5p,hyundai-palisade-2027-7p,kia-ev9-2026-6p'],
   ['compare-table', '#/compare?ids=kia-carnival-2027-9p,bmw-z4-g29-lci-2p,kia-sorento-2027-5p,hyundai-palisade-2027-7p,kia-ev9-2026-6p&view=table'],
   ['favorites', '#/favorites'],
+  ['quiz', '#/quiz'],
+  ['stamps', '#/stamps'],
 ];
 const FIVE = 'kia-carnival-2027-9p,bmw-z4-g29-lci-2p,kia-sorento-2027-5p,hyundai-palisade-2027-7p,kia-ev9-2026-6p';
 // Kid mode may use only the kid words of the glossary (PROMPT 3.1, 13.1).
@@ -105,7 +107,7 @@ try {
         }
         for (const el of document.querySelectorAll('a, button, input, [role="button"]')) {
           if (!visible(el)) continue;
-          const b = el.getBoundingClientRect();
+          const b = (el.tagName === 'INPUT' && el.closest('label') ? el.closest('label') : el).getBoundingClientRect();
           if (b.height < minTap - 0.5 && !el.closest('.search')) out.smallTap.push(`${el.tagName.toLowerCase()} "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 20)}" ${Math.round(b.width)}x${Math.round(b.height)}`);
         }
         return out;
@@ -262,6 +264,48 @@ try {
     await page.close();
   }
 
+  // Stage 2: five quiz questions then a score; "봤어요!" keeps only a date and survives a refresh;
+  // a parent can turn play off.
+  for (const size of [{ width: 1024, height: 768 }, { width: 360, height: 800 }]) {
+    const page = await browser.newPage({ viewport: size, hasTouch: size.width < 600 });
+    const where = `${size.width}px 놀이`;
+    await page.goto(BASE + '#/');
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(BASE + '#/quiz');
+    for (let i = 0; i < 5; i++) {
+      await page.locator('.quiz-option').first().click();
+      const result = await page.locator('.quiz-result').textContent();
+      const right = result.includes('맞았어요');
+      if (!right && !(await page.getByRole('link', { name: '이 차 자세히 보기' }).count())) fail(`${where}: 틀렸을 때 자세히 보기 버튼이 없음`);
+      if (/\d\.\d/.test(result)) fail(`${where}: 퀴즈에 소수`);
+      await page.getByRole('button', { name: i < 4 ? '다음 문제' : '점수 보기' }).click();
+    }
+    if (!(await page.locator('h1').textContent()).includes('5문제 중')) fail(`${where}: 5문제 뒤 점수가 나오지 않음`);
+    if (await page.locator('.quiz-option').count()) fail(`${where}: 5문제 뒤에도 문제가 이어짐`);
+
+    await page.goto(BASE + '#/car/kia-sorento-2027-6p');
+    await page.getByRole('button', { name: /봤어요! 도장 찍기/ }).click();
+    await page.reload();
+    if (!(await page.locator('.stamp-done').textContent()).match(/\d+월 \d+일에 봤어요/)) fail(`${where}: 도장이 새로고침 뒤 사라짐`);
+    const stored = await page.evaluate(() => localStorage.getItem('kcb.stamps'));
+    if (!/^\[\{"id":"kia-sorento-2027-6p","date":"\d{4}-\d{2}-\d{2}"\}\]$/.test(stored)) fail(`${where}: 도장에 날짜 말고 다른 것이 저장됨: ${stored}`);
+    await page.goto(BASE + '#/stamps');
+    if (!(await page.locator('h1').textContent()).includes('본 차 1대')) fail(`${where}: 도장판에 본 차가 없음`);
+    if (shotDir) await page.screenshot({ path: `${shotDir}/stamps-${size.width}.png`, fullPage: true });
+
+    // Parent turns play off.
+    await page.evaluate(() => sessionStorage.setItem('kcb.parentMode', '1'));
+    await page.goto(BASE + '#/');
+    await page.reload();
+    await page.getByRole('checkbox', { name: /놀이 기능/ }).uncheck();
+    await page.getByRole('button', { name: /아이 모드로/ }).click();
+    await page.goto(BASE + '#/quiz');
+    if (!(await page.locator('h1').textContent()).includes('놀이 시간이 아니에요')) fail(`${where}: 놀이를 꺼도 퀴즈가 나옴`);
+    await page.goto(BASE + '#/car/kia-sorento-2027-6p');
+    if (await page.locator('.stamp-btn, .stamp-done').count()) fail(`${where}: 놀이를 꺼도 봤어요 버튼이 나옴`);
+    await page.close();
+  }
+
   await browser.close();
 } finally {
   server.kill();
@@ -272,4 +316,4 @@ if (failures.length) {
   for (const f of failures) console.error('  ✗ ' + f);
   process.exit(1);
 }
-console.log(`화면 점검 통과 ✓ (${SIZES.length}가지 크기 × ${PAGES.length}개 화면, 부모 모드 3초, 화면 돌리기, ㅋㄴㅂ 검색 + 3열 칩, 소수·어려운 말 없음, 내 키로 재 보기, 비교 5/3/2대·왕관·표, 즐겨찾기)`);
+console.log(`화면 점검 통과 ✓ (${SIZES.length}가지 크기 × ${PAGES.length}개 화면, 부모 모드 3초, 화면 돌리기, ㅋㄴㅂ 검색 + 3열 칩, 소수·어려운 말 없음, 내 키로 재 보기, 비교 5/3/2대·왕관·표, 즐겨찾기, 퀴즈 5문제·도장·놀이 끄기)`);
