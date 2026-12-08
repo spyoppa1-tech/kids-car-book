@@ -10,7 +10,7 @@ const WHEEL_ROOM = 26;
  * Seats seen from above, drawn only from seatLayout (PROMPT 5.4).
  * Front is at the top. Rows with fewer seats spread to the sides, leaving a walkway.
  */
-export function SeatMap({ variant, width = 150 }: { variant: Variant; width?: number }) {
+export function SeatMap({ variant, width = 150, color = '#1E9E62' }: { variant: Variant; width?: number; color?: string }) {
   const layout = variant.seatLayout;
   const max = Math.max(...layout);
   const inner = max * SEAT + (max - 1) * GAP;
@@ -49,7 +49,7 @@ export function SeatMap({ variant, width = 150 }: { variant: Variant; width?: nu
                     width={SEAT}
                     height={SEAT}
                     rx="9"
-                    fill="#1E9E62"
+                    fill={color}
                     stroke={type === 'captain' ? 'var(--ink)' : 'none'}
                     strokeWidth="3"
                   />

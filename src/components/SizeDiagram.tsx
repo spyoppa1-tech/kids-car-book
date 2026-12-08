@@ -1,12 +1,4 @@
-import { SHAPES } from './CarSilhouette';
-
-/** Highest point of a silhouette path (smallest y), so the height arrow starts at the roof. */
-function roofOf(d: string): number {
-  const nums = d.match(/-?\d+(\.\d+)?/g)!.map(Number);
-  let top = Infinity;
-  for (let i = 1; i < nums.length; i += 2) top = Math.min(top, nums[i]);
-  return top;
-}
+import { roofOf, SHAPES } from './CarSilhouette';
 
 /**
  * The car from the side with arrows for 차 길이, 차 키 and 바퀴 사이 거리 (PROMPT 5.1).

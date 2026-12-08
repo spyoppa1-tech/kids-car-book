@@ -1,0 +1,59 @@
+.compare { display: flex; flex-direction: column; gap: calc(var(--gap) * 1.4); }
+.compare-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gap); }
+.compare-count { font-size: var(--text); }
+.tabs { display: flex; gap: var(--gap); }
+.tab { min-height: var(--tap); padding: 0 20px; border-radius: 18px; border: 3px solid var(--line); background: var(--card); font-family: var(--font-head); font-size: var(--text); cursor: pointer; }
+.tab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.compare-empty .no-cars { padding: var(--pad); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.compare-empty .no-cars p { margin: 0; }
+.compare-empty .no-cars p:first-child { font-family: var(--font-head); font-size: var(--text-name); }
+
+/* Silhouettes: legend beside on tablet landscape, below the picture elsewhere (PROMPT 7.2). */
+.silhouettes { padding: var(--pad); }
+.sil-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gap); margin-bottom: 8px; }
+.sil-title { font-size: var(--text-name); }
+.sil-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.sil-body.wide { grid-template-columns: minmax(0, 1fr) 340px; align-items: center; }
+.sil-pictures svg { display: block; width: 100%; height: auto; }
+.sil-row + .sil-row { margin-top: 6px; }
+.sil-row-name { font-family: var(--font-head); font-size: var(--text); }
+.sil-side { display: flex; flex-direction: column; gap: 12px; }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+@media (min-width: 600px) and (max-width: 1023px) { .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.legend li { display: flex; align-items: center; gap: 10px; }
+.legend-line { width: 30px; height: 10px; border-radius: 5px; flex: none; }
+.legend-name { font-family: var(--font-head); font-size: var(--text); }
+.legend-seats { font-size: var(--text-small); color: var(--sub); }
+.crowns { background: var(--yellow-soft); border-radius: 16px; padding: 10px 14px; }
+.crowns p { margin: 0; font-size: var(--text); line-height: 1.7; }
+
+/* Seat cards: 5 in a row on tablet landscape, 3 or 2 at a time with ◀ ▶ elsewhere. */
+.paged { display: flex; flex-direction: column; gap: var(--gap); }
+.pager { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.pager .btn { min-width: var(--tap); padding: 0 16px; }
+.pager .btn:disabled { opacity: .35; cursor: default; }
+.pager-text { font-family: var(--font-head); font-size: var(--text); }
+.seat-cards { display: grid; gap: var(--gap); }
+.seat-card { position: relative; padding: 22px 10px 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; border-top: 6px solid; text-align: center; }
+.seat-card-name { font-family: var(--font-head); font-size: var(--text-name); line-height: 1.25; min-height: var(--tap); display: grid; place-items: center; overflow-wrap: anywhere; }
+.seat-card-pills { justify-content: center; }
+.crown-tag { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--yellow); border-radius: 12px; padding: 0 10px; font-family: var(--font-head); font-size: var(--text-small); }
+.remove { min-height: var(--tap); padding: 0 16px; border-radius: 14px; border: 3px solid var(--line); background: var(--card); font: inherit; font-size: var(--text); cursor: pointer; margin-top: auto; }
+
+/* Number table: item names stay on the left; no sideways page scroll. */
+.numbers { padding: var(--pad); display: flex; flex-direction: column; gap: 10px; }
+.numbers-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.table-wrap { width: 100%; }
+.compare-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--text); }
+.compare-table th, .compare-table td { padding: 10px 8px; text-align: center; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.compare-table thead th { font-family: var(--font-head); font-weight: 400; font-size: var(--text); border-top: 6px solid transparent; vertical-align: bottom; }
+.compare-table thead th a { display: block; min-height: var(--tap); display: grid; place-items: end center; }
+.compare-table thead th small { display: block; color: var(--sub); font-size: var(--text-small); }
+.compare-table .item-col { text-align: left; color: var(--sub); font-weight: 400; width: 30%; }
+@media (min-width: 1024px) { .compare-table .item-col { width: 18%; } }
+.compare-table td { font-family: var(--font-head); }
+.compare-table td.is-max { background: var(--yellow-soft); }
+.compare-table td.is-min { background: var(--blue-soft); }
+
+.compare-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }

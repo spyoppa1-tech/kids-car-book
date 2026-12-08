@@ -12,6 +12,14 @@ export const SHAPES: Record<string, { d: string; wheels: [number, number] }> = {
   pickup: { d: 'M3 30 L3 16 L50 16 L52 6 Q53 4 58 4 L78 4 Q84 4 87 11 L95 14 Q98 15 98 20 L98 31 L3 31 Z', wheels: [20, 80] },
 };
 
+/** Highest point of a silhouette path (smallest y). Shapes stand on y = 38 (bottom of the wheels). */
+export function roofOf(d: string): number {
+  const nums = d.match(/-?\d+(\.\d+)?/g)!.map(Number);
+  let top = Infinity;
+  for (let i = 1; i < nums.length; i += 2) top = Math.min(top, nums[i]);
+  return top;
+}
+
 interface Props {
   type: string;
   width?: number | string;

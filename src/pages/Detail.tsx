@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { useMode } from '../app/mode';
+import { CarActions } from '../components/CarActions';
 import { CarSilhouette } from '../components/CarSilhouette';
 import { HelpLabel } from '../components/HelpLabel';
 import { SeatBadge } from '../components/SeatBadge';
@@ -12,6 +13,7 @@ import { countryOf } from '../lib/country';
 import { meters, mm } from '../lib/measure';
 import type { Car, SourceField } from '../lib/types';
 import { NotFound } from './Placeholder';
+import '../components/CarCard.css';
 import './Detail.css';
 
 const term = (id: string) => glossary.find((t) => t.id === id)!;
@@ -71,6 +73,7 @@ export function Detail() {
           </div>
           <SeatBadge variant={v} big />
           {parent && <p className="muted small detail-label">{v.label} · {car.generation.name}</p>}
+          <CarActions id={car.id} name={`${car.brand.nameKo} ${car.nameKo}`} big />
         </header>
 
         <section className="card detail-seats">

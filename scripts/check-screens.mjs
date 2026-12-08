@@ -29,7 +29,12 @@ const PAGES = [
   ['detail-1row', '#/car/bmw-z4-g29-lci-2p'],
   ['detail-sorento', '#/car/kia-sorento-2027-7p'],
   ['words', '#/words'],
+  ['compare', '#/compare?ids=kia-carnival-2027-9p,bmw-z4-g29-lci-2p,kia-sorento-2027-5p,hyundai-palisade-2027-7p,kia-ev9-2026-6p'],
+  ['compare-side', '#/compare?ids=kia-carnival-2027-9p,bmw-z4-g29-lci-2p,kia-sorento-2027-5p,hyundai-palisade-2027-7p,kia-ev9-2026-6p'],
+  ['compare-table', '#/compare?ids=kia-carnival-2027-9p,bmw-z4-g29-lci-2p,kia-sorento-2027-5p,hyundai-palisade-2027-7p,kia-ev9-2026-6p&view=table'],
+  ['favorites', '#/favorites'],
 ];
+const FIVE = 'kia-carnival-2027-9p,bmw-z4-g29-lci-2p,kia-sorento-2027-5p,hyundai-palisade-2027-7p,kia-ev9-2026-6p';
 // Kid mode may use only the kid words of the glossary (PROMPT 3.1, 13.1).
 const HARD_WORDS = ['전장', '전폭', '전고', '휠베이스', '축간거리', '세그먼트', '차급', '승차 정원', '시트', '단종', '공차중량', '윤거'];
 const PORT = 4179;
@@ -57,17 +62,21 @@ try {
 
   for (const s of SIZES) {
     const page = await browser.newPage({ viewport: { width: s.width, height: s.height }, hasTouch: s.width < 600 });
+    let current = '';
+    page.on("pageerror", (e) => { console.error(`오류 ${s.name} ${current}: ${e.message}`); fail(`${s.name} ${current}: 화면 오류 ${e.message}`); });
     for (const [label, path] of PAGES) {
+      current = label;
       await page.goto(BASE + path);
       await page.evaluate(() => document.fonts.ready);
       // Phones fold the chips; open them so they get checked too.
       if (label === 'list' && s.width < 600) await page.click('.filter-toggle');
+      if (label === 'compare-side') await page.getByRole('button', { name: '나란히 보기' }).click();
       const where = `${s.name} ${label}`;
       // Open every "더 자세히 보기" so folded text is checked too.
       await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
       const r = await page.evaluate(({ minText, minTap, minBadge, hardWords }) => {
         const out = { overflow: document.documentElement.scrollWidth - window.innerWidth, smallText: [], smallTap: [], badge: [], clipped: [], decimals: [], hard: [] };
-        const text = document.querySelector('main').innerText;
+        const text = document.querySelector('main')?.innerText ?? '';
         out.decimals = text.match(/\d\.\d/g) ?? [];
         out.hard = hardWords.filter((w) => text.includes(w));
         // Words drawn inside pictures scale with the picture: measure how big they really are.
@@ -205,6 +214,54 @@ try {
     await page.close();
   }
 
+  // 1-7: compare basket stops at five; 5 / 3 / 2 cars per screen; crowns; table; favorites survive a refresh.
+  for (const { width, height, per } of [
+    { width: 1180, height: 820, per: 5 },
+    { width: 768, height: 1024, per: 3 },
+    { width: 390, height: 844, per: 2 },
+  ]) {
+    const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 600 });
+    const where = `${width}px 비교`;
+    await page.goto(BASE + '#/cars?sort=big');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    const add = page.getByRole('button', { name: '+ 비교' });
+    for (let i = 0; i < 6; i++) await add.first().click();
+    if (!(await page.locator('.notice.on').textContent()).includes('5대까지만')) fail(`${where}: 6번째 차에 안내가 없음`);
+    if ((await page.locator('.basket-count').textContent()).trim().replace('비교 바구니에 ', '') !== '5/5') fail(`${where}: 바구니가 5/5가 아님`);
+    await page.getByRole('link', { name: '비교하기' }).click();
+    await page.waitForURL(/compare\?ids=/);
+    await page.locator('.seat-card').first().waitFor();
+    const cards = await page.locator('.seat-card').count();
+    if (cards !== per) fail(`${where}: 한 화면에 ${per}대가 아니라 ${cards}대`);
+    if (per < 5) {
+      await page.getByRole('button', { name: '다음 차 보기' }).click();
+      if (!(await page.locator('.pager-text').textContent()).includes('/ 5대')) fail(`${where}: 넘겨 보기가 안 됨`);
+    }
+    if (!(await page.locator('.crowns').textContent()).includes('제일 긴 차')) fail(`${where}: 왕관이 없음`);
+    if ((await page.locator('.sil-pictures path').count()) !== 5) fail(`${where}: 실루엣이 5대가 아님`);
+    await page.getByRole('tab', { name: '숫자로 보기' }).click();
+    await page.locator('.compare-table').waitFor();
+    const cols = await page.locator('.compare-table thead th').count();
+    if (cols !== per + 1) fail(`${where}: 표 열이 ${per}대가 아님 (${cols - 1})`);
+    const before = await page.locator('.compare-table tbody tr').count();
+    await page.getByRole('button', { name: '다른 것만 보기' }).click();
+    await page.waitForTimeout(150);
+    const after = await page.locator('.compare-table tbody tr').count();
+    if (!(after < before)) fail(`${where}: 다른 것만 보기가 줄을 숨기지 않음`);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (over > 0) fail(`${where}: 표가 옆으로 ${over}px 넘침`);
+    // Favorites
+    await page.goto(BASE + '#/car/kia-carnival-2027-7p');
+    await page.getByRole('button', { name: /즐겨찾기에 넣기/ }).first().click();
+    await page.goto(BASE + '#/favorites');
+    await page.reload();
+    const fav = await page.locator('.car-card-name').allTextContents();
+    if (!fav.some((n) => n.includes('카니발'))) fail(`${where}: 즐겨찾기가 새로고침 뒤 사라짐`);
+    if (shotDir) await page.screenshot({ path: `${shotDir}/flow-${width}.png`, fullPage: true });
+    await page.close();
+  }
+
   await browser.close();
 } finally {
   server.kill();
@@ -215,4 +272,4 @@ if (failures.length) {
   for (const f of failures) console.error('  ✗ ' + f);
   process.exit(1);
 }
-console.log(`화면 점검 통과 ✓ (${SIZES.length}가지 크기 × ${PAGES.length}개 화면, 부모 모드 3초, 화면 돌리기, ㅋㄴㅂ 검색 + 3열 칩, 소수·어려운 말 없음, 내 키로 재 보기)`);
+console.log(`화면 점검 통과 ✓ (${SIZES.length}가지 크기 × ${PAGES.length}개 화면, 부모 모드 3초, 화면 돌리기, ㅋㄴㅂ 검색 + 3열 칩, 소수·어려운 말 없음, 내 키로 재 보기, 비교 5/3/2대·왕관·표, 즐겨찾기)`);

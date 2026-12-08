@@ -14,3 +14,22 @@
 .pill { font-family: var(--font-head); font-size: var(--text-badge); line-height: 1.25; border-radius: 999px; padding: 0.05em 0.45em; white-space: nowrap; color: #fff; }
 .pill-rows { background: var(--blue); }
 .pill-seats { background: #17804F; }
+
+/* The card is a box holding a link and the buttons (a button may not sit inside a link). */
+.car-card-box { display: flex; flex-direction: column; height: 100%; }
+.car-card-box .car-card { box-shadow: none; flex: 1; border-radius: var(--radius) var(--radius) 0 0; }
+.car-card-box .car-actions { padding: 0 12px 12px; }
+@media (min-width: 600px) { .car-card-box .car-actions { padding: 0 16px 16px; } }
+
+.car-actions { display: flex; gap: var(--gap); }
+.act {
+  min-height: var(--tap); border-radius: 16px; border: 3px solid var(--line); background: var(--card); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: var(--font-head); font-size: var(--text);
+}
+.act-heart { min-width: var(--tap); padding: 0 10px; border-color: #F2C3B8; }
+.act-heart.on { background: var(--coral-soft); border-color: #D2462A; }
+.act-compare { flex: 1; padding: 0 10px; color: var(--blue); border-color: var(--blue-soft); white-space: nowrap; }
+.act-compare.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+.car-actions.big .act { min-height: calc(var(--tap) + 8px); font-size: var(--text-name); }
+.car-actions.big .act-heart { padding: 0 18px; color: #9A2F1B; }

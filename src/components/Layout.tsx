@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { useMode } from '../app/mode';
 import { searcherFor } from '../data/search';
 import { CarSilhouette } from './CarSilhouette';
+import { HeartIcon } from './CarActions';
+import { CompareBasket } from './CompareBasket';
 import { ParentButton } from './ParentButton';
 import { SeatPills } from './SeatBadge';
 import './Layout.css';
@@ -110,12 +112,16 @@ export function Layout() {
           )}
         </form>
         <div className="parent-slot">
+          <Link to="/favorites" className="fav-link" aria-label="즐겨찾기">
+            <HeartIcon on />
+          </Link>
           <ParentButton />
         </div>
       </header>
       <main>
         <Outlet />
       </main>
+      <CompareBasket />
     </div>
   );
 }
