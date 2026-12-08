@@ -1,21 +1,31 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { HashRouter, Route, Routes } from 'react-router-dom';
+import { ModeProvider } from './app/mode';
+import { Layout } from './components/Layout';
+import { Home } from './pages/Home';
+import { NotFound, Placeholder } from './pages/Placeholder';
 import './styles/base.css';
 
-// Placeholder until stage 1-4 builds the real screens.
-function App() {
-  return (
-    <main style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', textAlign: 'center', padding: 24 }}>
-      <div>
-        <h1 style={{ fontSize: 'calc(var(--badge) * 1.4)', color: 'var(--blue)', margin: 0 }}>자동차 도감</h1>
-        <p style={{ fontSize: 'var(--text)', color: 'var(--sub)' }}>지금 열심히 만들고 있어요. 조금만 기다려 주세요!</p>
-      </div>
-    </main>
-  );
-}
-
+// Hash URLs (#/car/…) so GitHub Pages never answers a refresh with 404.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ModeProvider>
+      <HashRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="find/:kind" element={<Placeholder title="그림으로 찾기" step="1-5" />} />
+            <Route path="cars" element={<Placeholder title="차 목록" step="1-5" />} />
+            <Route path="car/:id" element={<Placeholder title="차 자세히 보기" step="1-6" />} />
+            <Route path="compare" element={<Placeholder title="비교하기" step="1-7" />} />
+            <Route path="favorites" element={<Placeholder title="즐겨찾기" step="1-7" />} />
+            <Route path="brand/:id" element={<Placeholder title="브랜드" step="3단계" />} />
+            <Route path="words" element={<Placeholder title="말 사전" step="1-6" />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </HashRouter>
+    </ModeProvider>
   </StrictMode>,
 );
