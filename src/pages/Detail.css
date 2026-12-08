@@ -1,0 +1,54 @@
+/*
+ * Tablet landscape: two columns — left photo, bars, size picture; right badge, seats, stairs (PROMPT 9.2).
+ * Narrower: one column in the order photo → badge → seats → size → stairs.
+ */
+.detail { display: flex; flex-direction: column; gap: calc(var(--gap) * 1.4); }
+.detail-col { display: contents; }
+.detail-photo { order: 1; }
+.detail-head { order: 2; }
+.detail-seats { order: 3; }
+.detail-size { order: 4; }
+.detail-diagram { order: 5; }
+.detail-stairs { order: 6; }
+.detail-siblings { order: 7; }
+.more { order: 8; }
+
+@media (min-width: 1024px) {
+  .detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .detail-col { display: flex; flex-direction: column; gap: calc(var(--gap) * 1.4); }
+}
+
+.detail-photo { margin: 0; background: linear-gradient(var(--blue-soft), #F4F8FE); border-radius: var(--radius); padding: 24px 28px 10px; }
+.detail-photo svg { max-width: 520px; margin: 0 auto; }
+.detail-photo img { width: 100%; border-radius: 14px; display: block; }
+.detail-photo figcaption { margin-top: 8px; }
+
+.detail-head { display: flex; flex-direction: column; gap: 10px; }
+.detail-name { font-size: calc(var(--text-title) * 1.2); line-height: 1.2; }
+.detail-name small { display: block; font-family: var(--font-body); font-size: var(--text-small); color: var(--sub); margin-top: 4px; }
+.detail-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: var(--text); padding: 2px 12px; border-radius: 12px; background: var(--card); }
+.tag-now { background: var(--green-soft); color: #13633E; font-family: var(--font-head); }
+.tag-old { background: var(--line); font-family: var(--font-head); }
+.detail-label { margin: 0; }
+
+.detail-h2 { font-size: var(--text-name); }
+.detail-seats { padding: var(--pad); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.seat-lines { list-style: none; margin: 6px 0 0; padding: 0; font-size: var(--text); line-height: 1.8; }
+.seat-code { margin: 4px 0 0; }
+
+.detail-stairs, .detail-siblings { padding: var(--pad); display: flex; flex-direction: column; gap: 10px; }
+.more-link { align-self: flex-start; min-height: var(--tap); display: inline-flex; align-items: center; color: var(--blue); font-family: var(--font-head); text-decoration: underline; text-underline-offset: 4px; }
+
+.more { padding: 0 var(--pad); border: 3px dashed var(--line); box-shadow: none; }
+.more summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font-family: var(--font-head); font-size: var(--text); }
+.more[open] { padding-bottom: var(--pad); }
+.more-table { width: 100%; border-collapse: collapse; font-size: var(--text); }
+.more-table th { text-align: left; font-weight: 400; color: var(--sub); padding: 8px 12px 8px 0; vertical-align: top; width: 45%; }
+.more-table td { padding: 8px 0; font-family: var(--font-head); overflow-wrap: anywhere; }
+.more-table tr + tr { border-top: 1px solid var(--line); }
+.more-note { margin: 12px 0 0; font-size: var(--text-small); color: var(--sub); }
+.more-h3 { font-size: var(--text); margin: 14px 0 6px; }
+.more-sources { margin: 0; padding-left: 20px; font-size: var(--text-small); }
+.more-sources li + li { margin-top: 6px; }
+.more-sources a { color: var(--blue); overflow-wrap: anywhere; }

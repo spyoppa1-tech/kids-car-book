@@ -1,0 +1,9 @@
+.parent-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: var(--tap); padding: 0 16px;
+  border-radius: 999px; border: 2px solid var(--line); background: var(--card);
+  color: var(--sub); font: inherit; font-size: var(--text-small); white-space: nowrap;
+  cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none;
+  -webkit-touch-callout: none;
+}
+.parent-btn.on { background: var(--ink); border-color: var(--ink); color: #fff; }

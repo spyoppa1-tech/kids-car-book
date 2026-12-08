@@ -1,0 +1,67 @@
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+main { padding-bottom: 110px; } /* room for the compare basket */
+.mode-strip { background: var(--ink); color: #fff; text-align: center; font-size: var(--text-small); padding: 6px var(--pad); }
+
+/* Top bar: one row on tablet, two rows on phone (search gets its own full-width row). */
+.topbar {
+  width: 100%; max-width: var(--content-max); margin: 0 auto;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: var(--gap) calc(var(--gap) * 1.5); padding: var(--pad);
+}
+.brandmark { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-size: var(--text-title); color: var(--blue); white-space: nowrap; min-height: var(--tap); }
+.brandmark-dot { width: 44px; height: 44px; border-radius: 14px; background: var(--yellow); display: grid; place-items: center; flex: none; }
+.search {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 3px solid var(--blue); border-radius: 999px;
+  padding: 0 18px; min-height: calc(var(--tap) + 8px);
+}
+.search svg { flex: none; }
+.search input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: none;
+  font: inherit; font-size: var(--text); color: var(--ink);
+}
+.search input::placeholder { color: var(--sub); }
+.search:focus-within { box-shadow: 0 0 0 4px var(--blue-soft); }
+.parent-slot { justify-self: end; }
+
+/* Phone: search moves to a bar at the bottom, where the thumb reaches (PROMPT 9.4). */
+@media (max-width: 599px) {
+  .topbar { grid-template-columns: minmax(0, 1fr) auto; padding-bottom: var(--gap); }
+  .brandmark-dot { width: 38px; height: 38px; }
+  .search {
+    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 20; box-shadow: 0 6px 20px rgba(29, 38, 51, .18);
+  }
+  main { padding-bottom: calc(var(--tap) + 130px); }
+}
+
+/* Autocomplete under the box on tablets, above it on phones (the box sits at the bottom there). */
+.search { position: relative; }
+.suggest {
+  position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 30;
+  background: var(--card); border-radius: 22px; box-shadow: 0 10px 30px rgba(29, 38, 51, .2);
+  padding: 8px; display: flex; flex-direction: column; gap: 4px; max-height: 70vh; overflow-y: auto;
+}
+.suggest-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: var(--tap); padding: 6px 10px; border-radius: 16px; }
+.suggest-item:hover, .suggest-item:focus-visible { background: var(--blue-soft); }
+.suggest-art { background: var(--blue-soft); border-radius: 10px; padding: 4px 6px; display: grid; }
+.suggest-name { font-family: var(--font-head); font-size: var(--text-name); overflow-wrap: anywhere; }
+.suggest .pill { font-size: var(--text); }
+.suggest-all { min-height: var(--tap); display: grid; place-items: center; font-family: var(--font-head); color: var(--blue); border-top: 2px solid var(--line); }
+.suggest-empty { padding: 8px; text-align: center; }
+.suggest-empty p { margin: 4px 0 10px; font-family: var(--font-head); }
+.suggest-paths { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+@media (max-width: 599px) {
+  .search { position: fixed; }
+  .suggest { top: auto; bottom: calc(100% + 8px); max-height: 60vh; }
+  .suggest-item { grid-template-columns: auto minmax(0, 1fr); }
+  .suggest-item .seat-pills { grid-column: 2; }
+}
+
+.parent-slot { display: flex; align-items: center; gap: var(--gap); }
+.fav-link { min-width: var(--tap); min-height: var(--tap); display: grid; place-items: center; border-radius: 18px; background: var(--card); border: 3px solid #F2C3B8; }
+
+/* Narrow phones: the car icon alone is the home button, so the heart and parent button fit. */
+@media (max-width: 439px) {
+  .brandmark-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

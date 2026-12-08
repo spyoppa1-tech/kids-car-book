@@ -1,0 +1,13 @@
+.word-list { list-style: none; margin: 0 0 var(--pad); padding: 0; display: grid; gap: var(--gap); }
+@media (min-width: 600px) { .word-list { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); } }
+.word { padding: 14px var(--pad); display: flex; flex-direction: column; gap: 4px; }
+.word-name { font-family: var(--font-head); font-size: var(--text-name); }
+.word-name small { font-family: var(--font-body); font-size: var(--text-small); color: var(--sub); }
+.word-segment { padding: var(--pad); display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 12px; }
+.word-segment p { margin: 0; }
+.word-h2 { font-size: var(--text-title); }
+.word-parent summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font-family: var(--font-head); color: var(--blue); }
+.word-parent p { font-size: var(--text); margin-bottom: 12px; }
+.word-table { border-collapse: collapse; font-size: var(--text); }
+.word-table th, .word-table td { text-align: left; padding: 6px 16px 6px 0; border-bottom: 1px solid var(--line); }
+.word-table th { font-family: var(--font-head); font-weight: 400; color: var(--sub); }

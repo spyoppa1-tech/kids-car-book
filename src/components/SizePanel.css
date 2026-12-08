@@ -1,0 +1,28 @@
+.size-panel { padding: var(--pad); display: flex; flex-direction: column; gap: 14px; }
+.size-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label value" "bar bar"; align-items: center; gap: 6px 12px; }
+@media (min-width: 600px) {
+  .size-row { grid-template-columns: minmax(150px, auto) minmax(0, 1fr) auto; grid-template-areas: "label bar value"; }
+  .size-row .help { grid-area: label; }
+}
+.size-row > .help { grid-area: label; }
+.size-value { grid-area: value; font-family: var(--font-head); font-size: var(--text-number); white-space: nowrap; text-align: right; }
+.size-value small { font-size: var(--text-small); margin-left: 2px; }
+.size-value .size-m { color: var(--sub); font-family: var(--font-body); }
+.checking { color: #9A2F1B; font-size: var(--text); }
+.size-bar { grid-area: bar; height: 22px; border-radius: 11px; background: var(--blue-soft); overflow: hidden; }
+.size-bar span { display: block; height: 100%; border-radius: 11px; background: var(--blue); }
+
+.help { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.help-btn { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.help-label { font-family: var(--font-head); font-size: var(--text-name); }
+.help-q { width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; font-family: var(--font-head); font-size: var(--text); }
+.help-text { background: var(--yellow-soft); border-radius: 12px; padding: 6px 12px; font-size: var(--text); }
+
+.by-me { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; background: var(--yellow-soft); border-radius: 18px; padding: 12px 16px; }
+.by-me-person { width: 18px; height: 42px; flex: none; border-radius: 9px 9px 6px 6px; background: #E08A1E; box-shadow: 0 -8px 0 -2px var(--bg); position: relative; }
+.by-me-lines { flex: 1; min-width: 200px; }
+.by-me-lines p { margin: 0; font-family: var(--font-head); font-size: var(--text); }
+.by-me-title { font-family: var(--font-head); font-size: var(--text); width: 100%; }
+.by-me-input { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap); }
+.by-me-input input { width: 120px; min-height: var(--tap); border: 3px solid var(--blue); border-radius: 14px; padding: 0 12px; font: inherit; font-size: var(--text-number); background: #fff; }
+.by-me-wrong { width: 100%; margin: 0; color: #9A2F1B; }

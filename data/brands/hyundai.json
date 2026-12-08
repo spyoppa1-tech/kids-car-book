@@ -1,0 +1,125 @@
+{
+  "id": "hyundai",
+  "nameKo": "현대",
+  "nameEn": "Hyundai",
+  "country": "KR",
+  "status": "active",
+  "models": [
+    {
+      "id": "hyundai-palisade",
+      "nameKo": "팰리세이드",
+      "nameEn": "Palisade",
+      "aliases": [
+        "펠리세이드"
+      ],
+      "generations": [
+        {
+          "id": "hyundai-palisade-2027",
+          "name": "2027년형",
+          "from": 2027,
+          "to": null,
+          "variants": [
+            {
+              "id": "hyundai-palisade-2027-7p",
+              "label": "7인승",
+              "market": "KR",
+              "bodyType": "suv",
+              "segment": "suv-large",
+              "driveSide": "left",
+              "rows": 3,
+              "seatLayout": [
+                2,
+                2,
+                3
+              ],
+              "seats": 7,
+              "dimensions": {
+                "length": 5060,
+                "width": 1980,
+                "height": 1805,
+                "wheelbase": 2970
+              },
+              "sources": [
+                {
+                  "fields": [
+                    "dimensions"
+                  ],
+                  "title": "현대 팰리세이드 카탈로그 28쪽 제원표",
+                  "url": "https://www.hyundai.com/contents/repn-car/catalog/palisade-catalog.pdf",
+                  "verifiedAt": "2026-12-08"
+                },
+                {
+                  "fields": [
+                    "seats"
+                  ],
+                  "title": "현대 팰리세이드 2027 가격표",
+                  "url": "https://www.hyundai.com/contents/repn-car/catalog/palisade-2027-price.pdf",
+                  "verifiedAt": "2026-12-08"
+                },
+                {
+                  "fields": [
+                    "seatLayout"
+                  ],
+                  "title": "현대 팰리세이드 카탈로그 12쪽 '7인승' 사진과 설명 (릴렉션 컴포트 시트(2열))",
+                  "url": "https://www.hyundai.com/contents/repn-car/catalog/palisade-catalog.pdf",
+                  "verifiedAt": "2026-12-08"
+                }
+              ],
+              "confidence": "확인됨",
+              "note": "전고는 루프랙 포함. 캘리그래피 전장 5,065, XRT 전장 5,095, 하이루프 전고 2,005."
+            },
+            {
+              "id": "hyundai-palisade-2027-9p",
+              "label": "9인승",
+              "market": "KR",
+              "bodyType": "suv",
+              "segment": "suv-large",
+              "driveSide": "left",
+              "rows": 3,
+              "seatLayout": [
+                3,
+                3,
+                3
+              ],
+              "seats": 9,
+              "dimensions": {
+                "length": 5060,
+                "width": 1980,
+                "height": 1805,
+                "wheelbase": 2970
+              },
+              "sources": [
+                {
+                  "fields": [
+                    "dimensions"
+                  ],
+                  "title": "현대 팰리세이드 카탈로그 28쪽 제원표",
+                  "url": "https://www.hyundai.com/contents/repn-car/catalog/palisade-catalog.pdf",
+                  "verifiedAt": "2026-12-08"
+                },
+                {
+                  "fields": [
+                    "seats"
+                  ],
+                  "title": "현대 팰리세이드 2027 가격표",
+                  "url": "https://www.hyundai.com/contents/repn-car/catalog/palisade-2027-price.pdf",
+                  "verifiedAt": "2026-12-08"
+                },
+                {
+                  "fields": [
+                    "seatLayout"
+                  ],
+                  "title": "현대 팰리세이드 카탈로그 13쪽 '9인승' 사진과 설명 (1열 센터 시트, 2열 6:4 분할 시트)",
+                  "url": "https://www.hyundai.com/contents/repn-car/catalog/palisade-catalog.pdf",
+                  "verifiedAt": "2026-12-08"
+                }
+              ],
+              "confidence": "확인됨",
+              "note": "앞줄도 3명이 앉는 9인승. 전고는 루프랙 포함."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

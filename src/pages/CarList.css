@@ -1,0 +1,27 @@
+/* Phone & tablet portrait: chips on top. Tablet landscape: chips left, cars right (PROMPT 9.2). */
+.list-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--gap) * 1.3); align-items: start; }
+@media (min-width: 1024px) {
+  .list-layout { grid-template-columns: 290px minmax(0, 1fr); }
+  .filters { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+}
+
+.filters { padding: var(--pad); display: flex; flex-direction: column; gap: 14px; }
+.chip-title { font-size: var(--text); color: var(--sub); margin-bottom: 8px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: var(--gap); }
+.reset { align-self: flex-start; }
+
+/* Phone: chips fold behind one button so the cars are not pushed far down (PROMPT 9.4). */
+.btn.filter-toggle { display: none; }
+.on-count { background: var(--yellow); color: var(--ink); border-radius: 10px; padding: 0 8px; }
+@media (max-width: 599px) {
+  .btn.filter-toggle { display: inline-flex; justify-self: start; }
+  .filters { display: none; }
+  .filters.open { display: flex; }
+}
+
+.sort-row { display: flex; flex-wrap: wrap; gap: var(--gap); margin-bottom: 8px; }
+.result-count { margin: 4px 0 10px; font-family: var(--font-head); color: var(--sub); }
+
+.no-result { padding: var(--pad); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.no-result-title { font-family: var(--font-head); font-size: var(--text-name); margin: 0; }
+.no-result-paths { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }

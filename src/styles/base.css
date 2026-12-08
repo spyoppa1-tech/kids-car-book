@@ -1,0 +1,90 @@
+/* Fonts are self-hosted (SIL OFL), no external font server. */
+@font-face { font-family: 'Gowun Dodum'; src: url('/fonts/gowun-dodum-korean.woff2') format('woff2'); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; font-display: swap; }
+@font-face { font-family: 'Gowun Dodum'; src: url('/fonts/gowun-dodum-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; font-display: swap; }
+@font-face { font-family: 'Jua'; src: url('/fonts/jua-korean.woff2') format('woff2'); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; font-display: swap; }
+@font-face { font-family: 'Jua'; src: url('/fonts/jua-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; font-display: swap; }
+
+/*
+ * Screen size bands (PROMPT 9.2):
+ *   phone            < 600px
+ *   tablet portrait  600–1023px
+ *   tablet landscape ≥ 1024px  (main device)
+ * Size minimums (PROMPT 9.3) — rem so the device font setting is respected.
+ */
+:root {
+  --bg: #FFF9EE; --card: #FFFFFF; --ink: #1D2633; --sub: #4A5565; --line: #E8DFCF;
+  --blue: #1F6FD6; --blue-soft: #E3EEFC; --yellow: #FFC53D; --yellow-soft: #FFF1C9;
+  --green: #1E9E62; --green-soft: #DDF3E8; --coral: #E2553A; --coral-soft: #FCE4DE;
+  --font-body: 'Gowun Dodum', sans-serif; --font-head: 'Jua', sans-serif;
+
+  /* phone */
+  --text: 1.125rem;        /* 18 */
+  --text-name: 1.125rem;   /* 18 */
+  --text-badge: 1.625rem;  /* 26 */
+  --text-number: 1.25rem;  /* 20 */
+  --text-small: 0.875rem;  /* 14 */
+  --text-title: 1.5rem;    /* 24 */
+  --tap: 48px;
+  --gap: 8px;
+  --pad: 16px;
+  --radius: 20px;
+  --content-max: 1280px;
+}
+@media (min-width: 600px) {
+  :root {
+    --text: 1.25rem;         /* 20 */
+    --text-name: 1.375rem;   /* 22 */
+    --text-badge: 2rem;      /* 32 */
+    --text-number: 1.5rem;   /* 24 */
+    --text-small: 0.9375rem; /* 15 */
+    --text-title: 1.875rem;  /* 30 */
+    --tap: 56px;
+    --gap: 12px;
+    --pad: 24px;
+    --radius: 22px;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 100%; line-height: 1.5; }
+body { font-size: var(--text); overflow-x: hidden; }
+h1, h2, h3, .head { font-family: var(--font-head); font-weight: 400; margin: 0; line-height: 1.3; }
+button { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+img, svg { max-width: 100%; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 0.4em;
+  background: var(--blue); color: #fff; font-family: var(--font-head);
+  border-radius: 999px; padding: 0.1em 0.6em; font-size: var(--text-badge);
+  white-space: nowrap; align-self: flex-start;
+}
+.badge.big { font-size: calc(var(--text-badge) * 1.25); padding: 0.15em 0.75em; }
+
+.card {
+  background: var(--card); border-radius: var(--radius);
+  box-shadow: 0 4px 0 var(--line);
+}
+.page { width: 100%; max-width: var(--content-max); margin: 0 auto; padding: 0 var(--pad) calc(var(--pad) * 2); }
+.page-title { font-size: var(--text-title); margin: 4px 0 var(--gap); }
+.muted { color: var(--sub); }
+.small { font-size: var(--text-small); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--tap); padding: 0 22px; border-radius: 18px; border: 0;
+  background: var(--blue); color: #fff; font-family: var(--font-head); font-size: var(--text); cursor: pointer;
+}
+
+.chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: var(--tap); min-width: var(--tap); padding: 0 16px;
+  border-radius: 18px; border: 3px solid var(--line); background: var(--card);
+  font-family: var(--font-head); font-size: var(--text); color: var(--ink); cursor: pointer;
+}
+.chip.on { background: var(--yellow); border-color: var(--ink); }
+.chip:active { transform: translateY(2px); }
+.btn.soft { background: var(--blue-soft); color: var(--blue); }
