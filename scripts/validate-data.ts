@@ -1,6 +1,6 @@
 // Checks every file in data/brands and prints a kid-mode report.
 // Run: npm run validate
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { validateBrandFiles, type BrandFile } from './validate-core';
 
@@ -8,7 +8,9 @@ const dir = join(import.meta.dirname, '..', 'data', 'brands');
 const files: BrandFile[] = [];
 const parseErrors: string[] = [];
 
-for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
+// The folder may be missing while no brand has been added yet.
+const names = existsSync(dir) ? readdirSync(dir) : [];
+for (const file of names.filter((f) => f.endsWith('.json')).sort()) {
   try {
     files.push({ file, data: JSON.parse(readFileSync(join(dir, file), 'utf8')) });
   } catch (e) {
